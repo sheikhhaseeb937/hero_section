@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory text-umber font-body antialiased;
+  }
+  ::selection {
+    @apply bg-tan/20 text-umber;
+  }
+  /* Visible keyboard focus everywhere — accessibility floor */
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #b08d57;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Swiper structural resets so it inherits our own visual language
+   instead of the library's default look */
+.sb-swiper {
+  overflow: visible !important;
+  padding: 40px 0 60px;
+}
+.sb-swiper .swiper-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sb-swiper .swiper-pagination {
+  bottom: 0 !important;
+}
+
+/* Custom pagination: stitched dashes instead of dots — echoes saddle-stitch thread */
+.sb-swiper .swiper-pagination-bullet {
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  background: #e4dfd5;
+  opacity: 1;
+  margin: 0 4px !important;
+  transition: background-color 0.3s ease, width 0.3s ease;
+}
+.sb-swiper .swiper-pagination-bullet-active {
+  background: #b08d57;
+  width: 34px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
